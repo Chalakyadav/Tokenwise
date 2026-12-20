@@ -46,7 +46,7 @@ function App(){
   const company = formData.get("company");
 
   try {
-    const response = await fetch("http://localhost:5000/api/price-alerts", {
+    const response = await fetch("https://tokenwise-6ed2.onrender.com/api/price-alerts", {
       method: "POST",
       headers: {
         "Content-Type": "application/json",
@@ -120,7 +120,7 @@ const extraWorkload=async()=>{
   }
   try{
     SetisExtracting(true);
-    const response =await fetch("http://localhost:5000/api/extract",{
+    const response =await fetch("https://tokenwise-6ed2.onrender.com/api/extract",{
       method:"POST",
       headers:{
         "Content-Type":"application/json"
@@ -163,7 +163,7 @@ useEffect(() => {
 
     try {
       const response = await fetch(
-        `http://localhost:5000/api/results/${shareId}`
+        `https://tokenwise-6ed2.onrender.com/api/results/${shareId}`
       );
 
       const data = await response.json();
@@ -229,7 +229,7 @@ useEffect(() => {
   }
 
   try {
-    const response = await fetch("http://localhost:5000/api/analyze", {
+    const response = await fetch("https://tokenwise-6ed2.onrender.com/api/analyze", {
       method: "POST",
       headers: {
         "Content-Type": "application/json"
@@ -248,7 +248,7 @@ useEffect(() => {
     setAnalysisResult(data);
 
     // Save analysis in MongoDB
-    const saveResponse = await fetch("http://localhost:5000/api/results", {
+    const saveResponse = await fetch("https://tokenwise-6ed2.onrender.com/api/results", {
       method: "POST",
       headers: {
         "Content-Type": "application/json"
