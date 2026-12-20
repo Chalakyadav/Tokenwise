@@ -9,7 +9,10 @@ const express=require("express");
 const cors=require("cors");
 
 const app=express()
-app.use(cors());
+app.use(cors({origin:true,
+  method:["GET","POST"],
+  credentials:true
+}));
 app.use(express.json())
 app.post("/api/analyze",(req,res)=>{
     try{
@@ -186,9 +189,10 @@ app.get("/api/results/:id", async (req, res) => {
     });
   }
 });
+const PORT=process.env.PORT || 5000
 
-app.listen(5000,()=>{
-    console.log("server is running")
+app.listen(PORT,()=>{
+    console.log(`server is running on port ${PORT}`);
 })
 
 
